@@ -1,0 +1,162 @@
+/* --- Variables y Reset de Estilos --- */
+:root {
+    --color-fondo: #003b46;
+    --color-menu: #07575b;
+    --color-texto: #ffffff;
+    --color-primario: #66a5aD; /* Azul llamativo para elementos activos/hover */
+    --color-placeholder: #b2bec3;
+    --fuente: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--fuente);
+}
+
+body {
+    background-color: #f0f2f5;
+}
+
+/* --- Contenedor Principal del Header --- */
+.header-nav {
+    background-color: var(--color-menu);
+    position: sticky;
+    top: 0;
+    width: 100%;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    height: 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* --- Logotipo --- */
+.logo {
+    color: var(--color-texto);
+    font-size: 24px;
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--color-primario);
+}
+
+/* --- Menú de Navegación --- */
+.nav-menu {
+    display: flex;
+    gap: 20px;
+}
+
+.nav-link {
+    color: var(--color-texto);
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    padding: 8px 12px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+/* Efectos Hover y Estado Activo */
+.nav-link:hover, 
+.nav-link.active {
+    color: var(--color-primario);
+    background-color: rgba(0, 173, 181, 0.1);
+}
+
+/* --- Componente Buscador --- */
+.search-box {
+    display: flex;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    padding: 5px 5px 5px 15px;
+    transition: all 0.3s ease;
+}
+
+.search-box:focus-within {
+    border-color: var(--color-primario);
+    background-color: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 0 8px rgba(0, 173, 181, 0.3);
+}
+
+.search-box input {
+    background: none;
+    border: none;
+    outline: none;
+    color: var(--color-texto);
+    font-size: 14px;
+    width: 180px;
+    transition: width 0.3s ease;
+}
+
+/* El buscador se expande ligeramente al hacer clic en él */
+.search-box input:focus {
+    width: 220px;
+}
+
+.search-box input::placeholder {
+    color: var(--color-placeholder);
+}
+
+.search-box button {
+    background-color: var(--color-primario);
+    border: none;
+    outline: none;
+    color: var(--color-texto);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.search-box button:hover {
+    background-color: #008c95;
+    transform: scale(1.05);
+}
+
+/* --- Adaptación para Pantallas Pequeñas (Responsive) --- */
+@media (max-width: 768px) {
+    .nav-container {
+        flex-direction: column;
+        height: auto;
+        padding: 15px 20px;
+        gap: 15px;
+    }
+
+    .nav-menu {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .search-box {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .search-box input {
+        width: 100%;
+    }
+    
+    .search-box input:focus {
+        width: 100%;
+    }
+}
